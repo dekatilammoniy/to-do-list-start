@@ -45,7 +45,7 @@
           let newDel = document.createElement("button");
           newDel.innerHTML = "Удалить";
           newDel.setAttribute("onclick", `delUser(${i})`);
-          newEl.innerHTML = catalog[i].name + " (" + catalog[i].age + "лет)";
+          newEl.innerHTML = catalog[i].name + ' (сложность:' + catalog[i].age + ')';
           newEl.appendChild(newDel);
           document.getElementById("printId").appendChild(newEl);
         }
