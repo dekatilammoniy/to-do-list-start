@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru-RU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Добавить пользователя</h1>
+    <br />
+    <div>
+      имя:<input id="nameInput" type="text" />
+      <br />
+      возраст:<input type="number" name="" id="ageInput" />
+      <br />
+    </div>
+    <div id="allUsers"></div>
+    <button onclick="buttonPlus()">добавить пользователя</button>
+    <br />
+    
+    <ul id="printId"></ul>
+    <script>
+      let catalog = [];
+      function buttonPlus() {
+        let obj = {
+          name: document.getElementById("nameInput").value,
+          age: document.getElementById("ageInput").value,
+        };
+        
+
+        catalog.push(obj);
+        printElements();
+      }
+      function delUser(index) {
+        console.log(index);
+        catalog.splice(index, 1);
+        printElements();
+      }
+
+      function printElements() {
+        document.getElementById("printId").innerHTML = "";
+        for (let i = 0; i < catalog.length; i++) {
+          let newEl = document.createElement("li");
+          let newDel = document.createElement("button");
+          newDel.innerHTML = "Удалить";
+          newDel.setAttribute("onclick", `delUser(${i})`);
+          newEl.innerHTML = catalog[i].name + " (" + catalog[i].age + "лет)";
+          newEl.appendChild(newDel);
+          document.getElementById("printId").appendChild(newEl);
+        }
+      }
+    </script>
+  </body>
+</html>
