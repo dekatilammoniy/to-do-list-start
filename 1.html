@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru-RU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+      crossorigin="anonymous"
+    ></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Добавить задачи на день</h1>
+    <div style="display: flex; justify-content: center">
+      <div class="main-panel">
+        <br />
+        <div>
+          задача:<input id="nameInput" type="text" />
+          <br />
+          сложность:<input type="number" name="" id="ageInput" />
+          <br />
+        </div>
+        <div id="allUsers"></div>
+        <button onclick="buttonPlus()" class="btn-outline theme-success">
+          добавить задачу
+        </button>
+        <br />
+      </div>
+    </div>
+
+    <ul id="printId" class="list"></ul>
+    <script>
+      "use strict";
+
+      let catalog = [];
+      function buttonPlus() {
+        if (
+          document.getElementById("ageInput").value > 10 ||
+          document.getElementById("ageInput").value < 1
+        ) {
+          alert("введите число от 1 до 10");
+          return;
+        }
+        let obj = {
+          name: document.getElementById("nameInput").value,
+          age: document.getElementById("ageInput").value,
+        };
+
+        catalog.push(obj);
+        printElements();
+      }
+      function delUser(index) {
+        console.log(index);
+        catalog.splice(index, 1);
+        printElements();
+      }
+
+      function printElements() {
+        document.getElementById("printId").innerHTML = "";
+        for (let i = 0; i < catalog.length; i++) {
+          let newEl = document.createElement("li");
+          let newDel = document.createElement("button");
+          newDel.setAttribute("class", "btn-solid theme-danger");
+          newDel.innerHTML = "Удалить";
+          newDel.setAttribute("onclick", `delUser(${i})`);
+          newEl.innerHTML =
+            catalog[i].name + " (сложность:" + catalog[i].age + ")";
+          newEl.appendChild(newDel);
+          document.getElementById("printId").appendChild(newEl);
+        }
+      }
+    </script>
+  </body>
+</html>
