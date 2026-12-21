@@ -9,6 +9,9 @@
   <body>
     <div id="app">
       {{message}}
+      <a href="1.html" target="_blank" rel="noopener noreferrer"
+        >старая версия</a
+      >
 
       <button @click="plusN()">plus</button>
       <div v-if="message>=10">поздравляю, вы дошли до 10!!!</div>
@@ -27,7 +30,7 @@
       },
     },
     mounted() {
-      this.message = 20;
+      this.message = -10;
     },
   });
 </script>
